@@ -1,0 +1,21 @@
+﻿テーブル,カラム,設計書,生成された DDL,一致
+categories,id,INTEGER PRIMARY KEY AUTOINCREMEN,INTEGER PRIMARY KEY AUTOINCREMENT,OK
+categories,name,TEXT NOT NULL UNIQUE,TEXT NOT NULL UNIQUE,OK
+items,id,INTEGER PRIMARY KEY AUTOINCREMENT,INTEGER PRIMARY KEY AUTOINCREMENT,OK
+items,code,TEXT NOT NULL UNIQUE,TEXT NOT NULL UNIQUE,OK
+items,name,TEXT NOT NULL,TEXT NOT NULL,OK
+items,category_id,"INTEGER NOT NULL, FOREIGN KEY → categories(id)",INTEGER NOT NULL,NG(FOREIGN KEY → categories(id)漏れ)
+items,status,"TEXT NOT NULL DEFAULT 'available', CHECK (status IN ('available','lent','retired'))","TEXT NOT NULL DEFAULT 'available' CHECK (status IN ('available', 'lent', 'retired')),",OK
+items,note,TEXT,TEXT,OK
+users,id,INTEGER PRIMARY KEY AUTOINCREMENT,INTEGER PRIMARY KEY AUTOINCREMENT,OK
+users,name,TEXT NOT NULL,TEXT NOT NULL,OK
+users,email,TEXT NOT NULL UNIQUE,TEXT NOT NULL UNIQUE,OK
+users,department,TEXT NOT NULL,TEXT NOT NULL,OK
+users,role,"TEXT NOT NULL DEFAULT 'user', CHECK (role IN ('admin','user'))	","TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('admin', 'user')),",OK
+users,password_hash,TEXT NOT NULL,TEXT NOT NULL,OK
+loans,id,INTEGER PRIMARY KEY AUTOINCREMENT,INTEGER PRIMARY KEY AUTOINCREMENT,OK
+loans,item_id,"INTEGER NOT NULL, FOREIGN KEY → items(id)",INTEGER NOT NULL,NG(FOREIGN KEY → items(id)漏れ)
+loans,user_id,"INTEGER NOT NULL, FOREIGN KEY → users(id)",INTEGER NOT NULL,NG(FOREIGN KEY → users(id)漏れ)
+loans,lent_at,"TEXT NOT NULL DEFAULT (datetime('now','localtime'))","TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))",OK
+loans,due_date,TEXT NOT NULL,TEXT NOT NULL,OK
+loans,returned_at,TEXT,TEXT,OK

@@ -1,6 +1,8 @@
-システム名： 備品貸出管理システム（training-rental-system）
+システム名： 備品貸出管理システム
 システムの概要 社内のノートPC・プロジェクターなどの備品について、総務部の管理者が貸出・返却を記録し、社員が自分の借りている備品を確認できるシステムです。これまで紙の台帳で管理していたため、「誰が何を借りているか分からない」「返却期限を過ぎても返ってこない」という問題がありました。
+
 技術スタック： Antigravity / Node.js v24 / React（Vite）/ react-router-dom / Express / node:sqlite / express-session / Git・GitHub
+
 ディレクトリ構成：
 ai-dev-practice/
 ├── PROJECT_RULES.md      ← AI に渡すプロジェクトのルール
