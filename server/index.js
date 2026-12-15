@@ -1,6 +1,8 @@
 import express from 'express';
 import session from 'express-session';
 import db from './db.js';
+import categoriesRouter from './routes/categories.js';
+import itemsRouter, { AppError } from './routes/items.js';
 
 if (!process.env.SESSION_SECRET) {
   console.error('環境変数 SESSION_SECRET が設定されていません。サーバーを起動できません。');
@@ -32,9 +34,32 @@ app.get('/api/health', (req, res, next) => {
   }
 });
 
+app.use('/api/categories', categoriesRouter);
+app.use('/api/items', itemsRouter);
+
 app.use((err, req, res, _next) => {
+  if (err instanceof AppError) {
+    const errorBody = {
+      code: err.code,
+      message: err.message,
+    };
+    if (err.details !== undefined) {
+      errorBody.details = err.details;
+    }
+    return res.status(err.status).json({ error: errorBody });
+  }
+
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    return res.status(400).json({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: '入力内容に誤りがあります',
+      },
+    });
+  }
+
   console.error(err);
-  res.status(500).json({
+  return res.status(500).json({
     error: {
       code: 'INTERNAL_ERROR',
       message: 'サーバーでエラーが発生しました',

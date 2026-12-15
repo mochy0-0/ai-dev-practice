@@ -174,3 +174,108 @@ loans：貸出中3件（うち1件は返却予定日が昨日＝延滞、1件は
 ・実行するたびにテーブルの中身を消して入れ直す（何度実行しても同じ状態になる）
 ・日付は seed.js の実行日を基準に計算する
 - 採用
+
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書 3章、seed.js、db.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書　3章とserver/seed.jsとserver/db.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+GET /api/categories の実装を行ってください。
+【条件】
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 自分で確認したこと：http://localhost:3001/api/categories → OK
+- 採用
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書 3章、詳細設計書　4章、seed.js、db.js、index.js、routes/categories.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書　3章と詳細設計書　4章とserver/seed.jsとserver/db.jsとserver/index.jsとserver/routes/categories.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+GET /api/items の実装を行ってください。
+【条件】
+・retired（廃棄済み）を除いた全件を取得してください。
+・検索機能はまだ追加しないでください。
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 自分で確認したこと：http://localhost:3001/api/items → OK
+- 採用
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書、seed.js、db.js、index.js、routes/items.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書とserver/seed.jsとserver/db.jsとserver/index.jsとserver/routes/items.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+GET /api/items/:id の実装を行ってください。
+【条件】
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 自分で確認したこと：プレースホルダ → OK
+- 採用
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書、seed.js、db.js、index.js、routes/items.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書と詳細設計書とserver/seed.jsとserver/db.jsとserver/index.jsとserver/routes/items.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+POST /api/items（備品登録）の実装を行ってください。
+【条件】
+・入力チェックとエラー応答の共通化は後に追加します。
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 自分で確認したこと：動作確認用のデータを登録　→ OK
+- 採用
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書、seed.js、db.js、index.js、routes/items.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書と詳細設計書とserver/seed.jsとserver/db.jsとserver/index.jsとserver/routes/items.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+PUT /api/items/:id（備品更新）の実装を行ってください。
+【条件】
+・更新対象はname・category_id・noteです。
+・入力チェックとエラー応答の共通化は後に追加します。
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 自分で確認したこと：動作確認用のデータ更新　→ OK
+- 採用
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書、seed.js、db.js、index.js、routes/items.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書と詳細設計書とserver/seed.jsとserver/db.jsとserver/index.jsとserver/routes/items.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+DELETE /api/items/:id（備品の廃棄）の実装を行ってください。
+【条件】
+・備品レコード自体は削除せず、statusをretiredに変更してください。
+・入力チェックとエラー応答の共通化は後に追加します。
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 自分で確認したこと：動作確認用のデータ更新　→ OK
+- 採用
+
+### B-2 備品一覧API
+- 渡したコンテキスト：PROJECT_RULES.md、基本設計書、詳細設計書、index.js、routes/items.js
+- プロンプト（要約）：このプロジェクトのルールについて、PROJECT_RULES.mdと基本設計書と詳細設計書ととserver/index.jsとserver/routes/items.jsを参照してください。
+【役割】
+あなたはシステムの開発担当です。
+【目的】
+入力チェックとエラー応答の共通化（例：AppError クラスとエラーハンドラ）を作成してください
+【条件】
+・権限チェックはまだ追加しないでください。
+・対象外のAPIや他のファイルは変更しないでください。
+・変更する前に私に確認するようにしてください。
+- 採用
